@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════
+   MINECRAFT 2D — Estilos Globais
+   ══════════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden;
+    background: #87CEEB;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: none;
+}
+
+canvas { display: block; }
+
+/* ── HUD in-game ── */
+#ui {
+    position: absolute; top: 10px; left: 10px;
+    color: white; text-shadow: 2px 2px 0 #000;
+    pointer-events: none; z-index: 10;
+}
+#ui h2 { font-size: 18px; margin-bottom: 4px; }
+#ui p  { font-size: 11px; line-height: 1.6; }
+
+#biome-label {
+    position: absolute; top: 10px; right: 10px;
+    color: white; text-shadow: 2px 2px 0 #000;
+    font-family: 'Courier New', monospace;
+    font-size: 14px; font-weight: bold;
+    background: rgba(0,0,0,0.4);
+    padding: 4px 10px; border-radius: 4px;
+    pointer-events: none; z-index: 10;
+    transition: opacity 0.5s;
+}
+
+/* ── LOBBY / MULTIPLAYER ── */
+#lobby {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 100;
+}
+#lobby h1 {
+    font-size: 48px; color: #4fc3f7;
+    text-shadow: 0 0 20px #4fc3f7, 2px 2px 0 #000;
+    margin-bottom: 8px; letter-spacing: 3px;
+}
+#lobby .subtitle {
+    color: #7ec8e3; font-size: 14px;
+    margin-bottom: 40px; letter-spacing: 2px;
+}
+#lobby .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(79,195,247,0.3);
+    border-radius: 12px;
+    padding: 32px 40px;
+    width: 420px;
+    backdrop-filter: blur(10px);
+}
+#lobby .card h2 {
+    color: #ffe066; font-size: 18px;
+    margin-bottom: 24px; text-align: center;
+    letter-spacing: 1px;
+}
+#lobby label {
+    display: block; color: #aaa;
+    font-size: 11px; margin-bottom: 6px;
+    letter-spacing: 1px; text-transform: uppercase;
+}
+#lobby input {
+    width: 100%; padding: 10px 14px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(79,195,247,0.4);
+    border-radius: 6px; color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 16px; margin-bottom: 16px;
+    outline: none; transition: border-color 0.2s;
+}
+#lobby input:focus { border-color: #4fc3f7; }
+#lobby input::placeholder { color: #555; }
+#lobby .btn {
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    border: 1px solid #4fc3f7; border-radius: 8px;
+    color: #fff; font-family: 'Courier New', monospace;
+    font-size: 15px; cursor: pointer; letter-spacing: 1px;
+    transition: all 0.2s; margin-bottom: 10px;
+}
+#lobby .btn:hover { background: linear-gradient(135deg, #1976d2, #1565c0); transform: translateY(-1px); }
+#lobby .btn.green {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    border-color: #66bb6a;
+}
+#lobby .btn.green:hover { background: linear-gradient(135deg, #388e3c, #2e7d32); }
+#lobby .btn.gray {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    font-size: 13px;
+}
+#lobby .divider {
+    display: flex; align-items: center; gap: 10px;
+    color: #444; font-size: 12px; margin: 6px 0 16px;
+}
+#lobby .divider::before, #lobby .divider::after {
+    content:''; flex:1; height:1px; background: rgba(255,255,255,0.1);
+}
+#lobby .error {
+    color: #ff6b6b; font-size: 12px;
+    text-align: center; min-height: 18px; margin-top: -8px; margin-bottom: 8px;
+}
+#lobby .code-display {
+    background: rgba(0,0,0,0.5);
+    border: 2px solid #ffe066;
+    border-radius: 8px; padding: 16px;
+    text-align: center; margin-bottom: 16px;
+}
+#lobby .code-display .code {
+    font-size: 36px; color: #ffe066;
+    letter-spacing: 8px; font-weight: bold;
+}
+#lobby .code-display small { color: #888; font-size: 11px; display: block; margin-top: 4px; }
+#lobby .waiting { color: #7ec8e3; font-size: 13px; text-align: center; margin-bottom: 12px; }
+#lobby .waiting span { animation: blink 1.2s infinite; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+#lobby .players-list { margin-bottom: 16px; }
+#lobby .player-entry {
+    background: rgba(79,195,247,0.1); border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 6px; padding: 8px 12px; margin-bottom: 6px;
+    color: #ddd; font-size: 13px; display: flex; align-items: center; gap: 8px;
+}
+#lobby .player-entry .dot { width:8px; height:8px; border-radius:50%; background:#44ff44; }
+
+/* ── Multiplayer badge in-game ── */
+#mp-badge {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.55); border: 1px solid rgba(79,195,247,0.4);
+    border-radius: 20px; padding: 4px 16px;
+    color: #7ec8e3; font-size: 12px; pointer-events: none; z-index: 10;
+    display: none;
+}
+#mp-players-hud {
+    position: absolute; bottom: 10px; right: 10px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 8px 14px;
+    color: #ddd; font-size: 12px; z-index: 10;
+    display: none; min-width: 140px;
+}
+#mp-players-hud h4 { color: #ffe066; font-size: 11px; margin-bottom: 6px; }

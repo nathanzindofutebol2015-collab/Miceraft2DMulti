@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 2D — Multiplayer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOBBY -->
+<div id="lobby">
+    <h1>⛏ MINECRAFT 2D</h1>
+    <div class="subtitle">SURVIVAL · MULTIPLAYER</div>
+
+    <div class="card" id="card-main">
+        <h2>ENTRAR NO JOGO</h2>
+        <label>Seu Nick</label>
+        <input id="nick-input" type="text" placeholder="Seu nome" maxlength="16">
+        <div class="error" id="err-main"></div>
+        <button class="btn green" onclick="startSolo()">⚔ Jogar Solo</button>
+        <div class="divider">ou multiplayer</div>
+        <button class="btn" onclick="showCreate()">🌐 Criar Sala</button>
+        <button class="btn gray" onclick="showJoin()">🔗 Entrar com Código</button>
+    </div>
+
+    <div class="card" id="card-create" style="display:none">
+        <h2>CRIAR SALA</h2>
+        <label>Seu Nick</label>
+        <input id="nick-create" type="text" placeholder="Seu nome" maxlength="16">
+        <button class="btn green" onclick="createRoom()">✓ Criar Sala</button>
+        <button class="btn gray" onclick="showMain()">← Voltar</button>
+    </div>
+
+    <div class="card" id="card-waiting" style="display:none">
+        <h2>SALA CRIADA</h2>
+        <div class="code-display">
+            <div class="code" id="room-code-display">------</div>
+            <small>Compartilhe este código com seus amigos</small>
+        </div>
+        <div class="players-list" id="waiting-players"></div>
+        <div class="waiting">Aguardando jogadores <span>●●●</span></div>
+        <button class="btn green" onclick="startMultiplayer()">▶ Iniciar Jogo</button>
+        <button class="btn gray" onclick="cancelRoom()">✕ Cancelar</button>
+    </div>
+
+    <div class="card" id="card-join" style="display:none">
+        <h2>ENTRAR NA SALA</h2>
+        <label>Seu Nick</label>
+        <input id="nick-join" type="text" placeholder="Seu nome" maxlength="16">
+        <label>Código da Sala (6 dígitos)</label>
+        <input id="code-input" type="text" placeholder="000000" maxlength="6" pattern="[0-9]*" inputmode="numeric">
+        <div class="error" id="err-join"></div>
+        <button class="btn green" onclick="joinRoom()">✓ Entrar</button>
+        <button class="btn gray" onclick="showMain()">← Voltar</button>
+    </div>
+</div>
+
+<!-- HUD MULTIPLAYER -->
+<div id="mp-badge">🌐 MULTIPLAYER</div>
+<div id="mp-players-hud">
+    <h4>👥 JOGADORES</h4>
+    <div id="mp-players-list"></div>
+</div>
+
+<!-- HUD in-game -->
+<div id="ui">
+    <h2>⛏ Minecraft 2D</h2>
+    <p>[E] Inventário &amp; Crafting</p>
+    <p>🖱 Esquerdo: Quebrar/Atacar</p>
+    <p>🖱 Direito: Colocar/Comer</p>
+    <p>[WASD / Setas] Mover / Pular</p>
+</div>
+
+<div id="biome-label">🌲 Floresta</div>
+<canvas id="game"></canvas>
+
+<!-- Scripts (ordem importa!) -->
+<script src="js/constants.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/worldgen.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/multiplayer.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>
